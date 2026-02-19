@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast Pro | SAMRAT Premium Weather Experience</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <div class="app-wrapper">
+        <!-- Modern Glass Header -->
+        <header class="glass-header">
+            <div class="brand">
+                <i class="fa-solid fa-cloud-bolt-sun"></i>
+                <span> SAMRAT <span> SkyCast Pro</span></span>
+            </div>
+
+            <div class="search-container">
+                <div class="search-input-wrapper">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" id="city-input" placeholder="Search city..." spellcheck="false">
+                    <button id="search-btn" class="search-trigger">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="live-status">
+                <div id="live-time">00:00:00</div>
+                <div id="live-date">Monday, Jan 01</div>
+            </div>
+        </header>
+
+        <!-- Dynamic Preview Notification -->
+        <div id="preview-banner" class="preview-banner hidden">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span><strong>Preview Mode:</strong> Your API key is still activating. Showing high-quality demo
+                data.</span>
+        </div>
+
+        <main class="content-grid">
+
+            <!-- Left Panel: Main Weather -->
+            <section class="main-weather-panel">
+                <div id="loader" class="loader hidden">
+                    <div class="spinner"></div>
+                    <p>Syncing with SkyCast...</p>
+                </div>
+
+                <div id="error-message" class="error-stage hidden">
+                    <div class="error-content">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <h2 id="error-title">Location Not Found</h2>
+                        <p id="error-desc">We couldn't find that city. Please double-check the spelling.</p>
+                        <button onclick="location.reload()" class="retry-btn">Reset Search</button>
+                    </div>
+                </div>
+
+
+                <div id="weather-card" class="weather-hero-card">
+                    <div class="hero-top">
+                        <div class="location-info">
+                            <h1 id="city-name">Bangalore</h1>
+                            <p id="country-code">India</p>
+                        </div>
+                        <div class="weather-icon-wrapper">
+                            <img src="" alt="Weather" id="weather-icon">
+                        </div>
+                    </div>
+
+                    <div class="hero-center">
+                        <div class="temp-display">
+                            <span id="temp">--</span><span class="degree-symbol">°</span>
+                        </div>
+                        <p id="weather-condition">Partly Cloudy</p>
+                    </div>
+
+                    <div class="hero-bottom">
+                        <div class="stat-card">
+                            <i class="fa-solid fa-temperature-three-quarters"></i>
+                            <span class="stat-label">Feels Like</span>
+                            <span id="feels-like" class="stat-value">--°C</span>
+                        </div>
+                        <div class="stat-separator"></div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-droplet"></i>
+                            <span class="stat-label">Humidity</span>
+                            <span id="humidity" class="stat-value">--%</span>
+                        </div>
+                        <div class="stat-separator"></div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-wind"></i>
+                            <span class="stat-label">Wind Speed</span>
+                            <span id="wind-speed" class="stat-value">-- km/h</span>
+                        </div>
+                        <div class="stat-separator"></div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-gauge-high"></i>
+                            <span class="stat-label">Pressure</span>
+                            <span id="pressure" class="stat-value">-- hPa</span>
+                        </div>
+                        <div class="stat-separator"></div>
+                        <div class="stat-card">
+                            <i class="fa-solid fa-eye"></i>
+                            <span class="stat-label">Visibility</span>
+                            <span id="visibility" class="stat-value">-- km</span>
+                        </div>
+                    </div>
+
+                    <!-- Air Quality Section -->
+                    <div class="air-quality-section">
+                        <div class="aqi-header">
+                            <i class="fa-solid fa-wind"></i>
+                            <h3>Air Quality Index</h3>
+                        </div>
+                        <div class="aqi-display">
+                            <div class="aqi-main">
+                                <span id="aqi-value" class="aqi-number">--</span>
+                                <span id="aqi-label" class="aqi-text">Loading...</span>
+                            </div>
+                            <div class="aqi-details">
+                                <div class="aqi-pollutant">
+                                    <span class="pollutant-label">PM2.5</span>
+                                    <span id="pm25" class="pollutant-value">-- μg/m³</span>
+                                </div>
+                                <div class="aqi-pollutant">
+                                    <span class="pollutant-label">PM10</span>
+                                    <span id="pm10" class="pollutant-value">-- μg/m³</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sunrise & Sunset -->
+                    <div class="sun-section">
+                        <div class="sun-card sun-rise">
+                            <i class="fa-solid fa-sun"></i>
+                            <span class="sun-label">Sunrise</span>
+                            <span id="sunrise" class="sun-time">--:--</span>
+                        </div>
+                        <div class="sun-card sun-set">
+                            <i class="fa-solid fa-moon"></i>
+                            <span class="sun-label">Sunset</span>
+                            <span id="sunset" class="sun-time">--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Forecast -->
+            <section id="forecast-section" class="forecast-panel hidden">
+                <div class="panel-header">
+                    <h2>5-Day Forecast</h2>
+                    <div class="scroll-indicators">
+                        <div class="dot active"></div>
+                        <div class="dot"></div>
+                    </div>
+                </div>
+                <div id="forecast-container" class="forecast-grid">
+                    <!-- Forecast items injected here -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2026 SkyCast Pro. Real-time data powered by OpenWeather.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
